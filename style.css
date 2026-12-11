@@ -1,0 +1,1102 @@
+/* ==========================================================================
+   FONTES LOCAIS (Com fallback seguro caso os arquivos ainda não existam)
+   ========================================================================== */
+@font-face {
+  font-family: 'Fredoka';
+  src: local('Fredoka Bold'), local('Fredoka-Bold'),
+       url('assets/fontes/Fredoka-Bold.woff2') format('woff2'),
+       url('assets/fontes/Fredoka-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: local('Nunito SemiBold'), local('Nunito-SemiBold'),
+       url('assets/fontes/Nunito-SemiBold.woff2') format('woff2'),
+       url('assets/fontes/Nunito-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: local('Nunito Bold'), local('Nunito-Bold'),
+       url('assets/fontes/Nunito-Bold.woff2') format('woff2'),
+       url('assets/fontes/Nunito-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: local('Nunito ExtraBold'), local('Nunito-ExtraBold'),
+       url('assets/fontes/Nunito-ExtraBold.woff2') format('woff2'),
+       url('assets/fontes/Nunito-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   VARIÁVEIS E IDENTIDADE VISUAL
+   ========================================================================== */
+:root {
+  --azul-marinho: #172554;
+  --azul-marinho-escuro: #0f172a;
+  --azul-claro: #38BDF8;
+  --azul-claro-escuro: #0284c7;
+  --vermelho: #EF4444;
+  --vermelho-escuro: #b91c1c;
+  --amarelo: #FACC15;
+  --amarelo-escuro: #ca8a04;
+  --verde: #22C55E;
+  --verde-escuro: #15803d;
+  --creme: #FFF7E6;
+  --branco: #FFFFFF;
+  --texto-escuro: #172554;
+
+  --font-title: 'Fredoka', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+
+  --radius-lg: clamp(12px, 2.2vh, 22px);
+  --radius-md: clamp(8px, 1.5vh, 14px);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* Evita barras de rolagem durante as partidas */
+  background-color: var(--azul-marinho);
+  color: var(--branco);
+  font-family: var(--font-body);
+  font-weight: 700;
+  user-select: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   CONTAINER PRINCIPAL E DECORAÇÃO DE PARQUE
+   ========================================================================== */
+.app-shell {
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(250, 204, 21, 0.14) 0%, transparent 45%),
+    linear-gradient(160deg, #172554 0%, #1e3a8a 55%, #172554 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Luzes decorativas discretas no topo */
+.app-shell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--amarelo) 0 18px,
+    var(--vermelho) 18px 36px,
+    var(--azul-claro) 36px 54px,
+    var(--verde) 54px 72px
+  );
+  z-index: 20;
+}
+
+/* ==========================================================================
+   CONTROLES GLOBAIS SUPERIORES
+   ========================================================================== */
+.global-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(6px, 1.2vh, 12px) clamp(10px, 2vw, 24px);
+  min-height: clamp(36px, 7vh, 54px);
+  z-index: 15;
+  flex-shrink: 0;
+}
+
+.controls-left {
+  font-size: clamp(0.75rem, 2vh, 1.05rem);
+  color: var(--amarelo);
+  letter-spacing: 0.03em;
+}
+
+.controls-right {
+  display: flex;
+  gap: clamp(6px, 1vw, 12px);
+}
+
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--branco);
+  border: 2px solid rgba(250, 204, 21, 0.55);
+  border-radius: 999px;
+  padding: clamp(4px, 0.8vh, 8px) clamp(10px, 1.5vw, 16px);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(0.75rem, 1.9vh, 1rem);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.ctrl-btn:hover, .ctrl-btn:focus-visible {
+  background: rgba(56, 189, 248, 0.3);
+  border-color: var(--amarelo);
+  outline: none;
+}
+
+.ctrl-btn:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
+   SISTEMA DE TELAS
+   ========================================================================== */
+.screen-container {
+  flex: 1;
+  width: 100%;
+  height: calc(100dvh - clamp(36px, 7vh, 54px));
+  padding: clamp(6px, 1.2vh, 16px) clamp(10px, 2vw, 24px) clamp(10px, 2vh, 20px);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 1400px;
+  height: 100%;
+  animation: fadeScreen 0.28s ease-out;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes fadeScreen {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   LAYOUT DE DUAS COLUNAS (Ilustração à esquerda, Conteúdo à direita)
+   ========================================================================== */
+.two-col-screen {
+  flex-direction: row;
+  gap: clamp(10px, 2vw, 24px);
+  align-items: stretch;
+}
+
+.col-illustration {
+  flex: 1.05;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 100%;
+}
+
+.illustration-frame {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: #0f172a;
+  border: 4px solid var(--amarelo);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.illustration-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.col-content {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: clamp(10px, 2.2vh, 26px) clamp(12px, 2.2vw, 28px);
+  gap: clamp(6px, 1.5vh, 16px);
+  overflow: hidden;
+}
+
+.card-creme {
+  background-color: var(--creme);
+  color: var(--texto-escuro);
+  border: 4px solid var(--amarelo);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* ==========================================================================
+   TIPOGRAFIA E ELEMENTOS DE TEXTO
+   ========================================================================== */
+.badge-tag {
+  display: inline-block;
+  background-color: var(--azul-marinho);
+  color: var(--amarelo);
+  padding: clamp(3px, 0.6vh, 6px) clamp(10px, 1.5vw, 18px);
+  border-radius: 999px;
+  font-size: clamp(0.7rem, 1.8vh, 0.95rem);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.badge-gold { background-color: var(--amarelo); color: var(--azul-marinho); }
+.badge-red { background-color: var(--vermelho); color: var(--branco); }
+.badge-green { background-color: var(--verde); color: var(--branco); }
+
+.game-title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 4.6vh, 3.1rem);
+  line-height: 1.08;
+  color: var(--azul-marinho);
+  text-shadow: 2px 2px 0 var(--amarelo);
+}
+
+.subtitle-topic {
+  font-family: var(--font-title);
+  font-size: clamp(1rem, 2.8vh, 1.75rem);
+  color: var(--vermelho);
+}
+
+.author-credit {
+  font-size: clamp(0.78rem, 2vh, 1.1rem);
+  font-weight: 600;
+  color: #334155;
+}
+
+.section-title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 3.5vh, 2.2rem);
+  line-height: 1.15;
+  color: var(--azul-marinho);
+}
+
+.story-text {
+  font-size: clamp(0.95rem, 2.7vh, 1.55rem);
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--texto-escuro);
+  max-width: 95%;
+}
+
+.story-text-compact {
+  font-size: clamp(0.85rem, 2.2vh, 1.25rem);
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--texto-escuro);
+}
+
+/* ==========================================================================
+   BOTÕES PRINCIPAIS
+   ========================================================================== */
+.action-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(8px, 1.4vw, 14px);
+  justify-content: center;
+  width: 100%;
+  margin-top: clamp(2px, 0.8vh, 8px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(0.95rem, 2.6vh, 1.5rem);
+  padding: clamp(8px, 1.6vh, 16px) clamp(16px, 2.6vw, 32px);
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+  min-height: clamp(38px, 6.8vh, 62px);
+}
+
+.btn:hover, .btn:focus-visible {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  outline: 3px solid var(--azul-marinho);
+}
+
+.btn:active {
+  transform: translateY(2px);
+}
+
+.btn-primary {
+  background-color: var(--azul-claro);
+  color: var(--azul-marinho);
+  box-shadow: 0 5px 0 var(--azul-claro-escuro);
+}
+
+.btn-success {
+  background-color: var(--verde);
+  color: var(--branco);
+  box-shadow: 0 5px 0 var(--verde-escuro);
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.btn-secondary {
+  background-color: var(--azul-marinho);
+  color: var(--branco);
+  box-shadow: 0 5px 0 #090e24;
+}
+
+.btn-lg {
+  font-size: clamp(1.1rem, 3.2vh, 1.85rem);
+  padding: clamp(10px, 2vh, 18px) clamp(24px, 3.5vw, 44px);
+}
+
+/* ==========================================================================
+   NARRATIVA E ESCOLHA DE DIFICULDADE
+   ========================================================================== */
+.narrative-step-indicator {
+  display: flex;
+  gap: 8px;
+}
+
+.step-dot {
+  width: clamp(10px, 1.6vh, 14px);
+  height: clamp(10px, 1.6vh, 14px);
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.step-dot.active {
+  background: var(--vermelho);
+  transform: scale(1.25);
+}
+
+.difficulty-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.3vh, 12px);
+  width: 100%;
+}
+
+.btn-diff {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: clamp(7px, 1.4vh, 14px) clamp(12px, 2vw, 22px);
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--branco);
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: transform 0.14s ease;
+  text-align: left;
+}
+
+.btn-diff:hover, .btn-diff:focus-visible {
+  transform: scale(1.02);
+  outline: 3px solid var(--azul-marinho);
+}
+
+.diff-facil { background-color: var(--verde); box-shadow: 0 4px 0 var(--verde-escuro); }
+.diff-medio { background-color: var(--azul-claro); color: var(--azul-marinho); box-shadow: 0 4px 0 var(--azul-claro-escuro); }
+.diff-dificil { background-color: var(--vermelho); box-shadow: 0 4px 0 var(--vermelho-escuro); }
+
+.diff-stars {
+  font-size: clamp(1rem, 2.6vh, 1.6rem);
+  letter-spacing: 2px;
+}
+
+.diff-name {
+  font-family: var(--font-title);
+  font-size: clamp(1rem, 2.6vh, 1.55rem);
+}
+
+.diff-desc {
+  font-size: clamp(0.75rem, 1.9vh, 1.05rem);
+  opacity: 0.95;
+}
+
+/* ==========================================================================
+   TELA DAS CARTAS (2 LINHAS × 4 COLUNAS)
+   ========================================================================== */
+.cards-screen {
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    linear-gradient(rgba(23, 37, 84, 0.78), rgba(23, 37, 84, 0.85)),
+    url('assets/imagens/fundo-cartas.webp') center/cover no-repeat;
+  border: 3px solid rgba(250, 204, 21, 0.5);
+  border-radius: var(--radius-lg);
+  padding: clamp(8px, 1.4vh, 16px) clamp(10px, 2vw, 24px);
+  gap: clamp(4px, 1vh, 10px);
+}
+
+.cards-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.82);
+  padding: clamp(5px, 1vh, 10px) clamp(10px, 1.6vw, 18px);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--azul-claro);
+}
+
+.hud-pill {
+  background: var(--azul-claro);
+  color: var(--azul-marinho);
+  font-weight: 800;
+  font-size: clamp(0.72rem, 1.9vh, 1.05rem);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.block-pill {
+  background: var(--amarelo);
+}
+
+.hud-progress-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stars-row {
+  color: var(--amarelo);
+  font-size: clamp(1rem, 2.8vh, 1.7rem);
+  letter-spacing: 3px;
+}
+
+.stars-row.small {
+  font-size: clamp(0.9rem, 2.2vh, 1.35rem);
+}
+
+.acertos-text {
+  font-size: clamp(0.78rem, 2vh, 1.15rem);
+  font-weight: 800;
+}
+
+.clues-panel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.clues-label {
+  font-size: clamp(0.75rem, 1.9vh, 1.05rem);
+  color: var(--amarelo);
+}
+
+.clue-slot {
+  background: var(--creme);
+  color: var(--azul-marinho);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(0.85rem, 2.2vh, 1.3rem);
+  padding: 2px 10px;
+  border-radius: 8px;
+  border: 2px solid var(--amarelo);
+}
+
+.clue-slot.unlocked {
+  background: var(--verde);
+  color: var(--branco);
+  border-color: var(--branco);
+}
+
+.clues-panel-large .clue-slot {
+  font-size: clamp(1.3rem, 3.6vh, 2.2rem);
+  padding: 6px 16px;
+}
+
+.cards-prompt {
+  text-align: center;
+  font-family: var(--font-title);
+  font-size: clamp(1.05rem, 3vh, 1.85rem);
+  color: var(--amarelo);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.cards-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: clamp(8px, 1.6vh, 18px);
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  min-height: 0;
+  perspective: 1000px;
+}
+
+.game-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.game-card:focus-visible {
+  outline: 4px solid var(--amarelo);
+  border-radius: var(--radius-md);
+}
+
+.game-card.shuffling {
+  pointer-events: none;
+  animation: shufflePulse 0.75s ease-in-out;
+}
+
+@keyframes shufflePulse {
+  0% { transform: scale(0.75) rotate(-6deg); opacity: 0.5; }
+  50% { transform: scale(1.04) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.game-card.flipped {
+  transform: rotateY(180deg) scale(1.05);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--amarelo);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.card-back {
+  background:
+    radial-gradient(circle, #1e3a8a 20%, #172554 100%);
+  color: var(--amarelo);
+}
+
+.card-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-back-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px;
+}
+
+.card-back-wheel {
+  font-size: clamp(1.5rem, 4.5vh, 2.8rem);
+}
+
+.card-back-num {
+  font-family: var(--font-title);
+  font-size: clamp(0.9rem, 2.4vh, 1.4rem);
+  background: var(--vermelho);
+  color: var(--branco);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.card-front {
+  background: var(--creme);
+  color: var(--azul-marinho);
+  transform: rotateY(180deg);
+  font-family: var(--font-title);
+  font-size: clamp(1.1rem, 3vh, 1.8rem);
+}
+
+/* Estados das cartas já utilizadas */
+.game-card.used {
+  cursor: not-allowed;
+}
+
+.game-card.used-correct .card-back {
+  background: var(--verde);
+  border-color: var(--branco);
+}
+
+.game-card.used-wrong .card-back {
+  background: #475569;
+  border-color: var(--vermelho);
+  opacity: 0.82;
+}
+
+.card-status-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.78);
+  color: var(--branco);
+  font-family: var(--font-title);
+  font-size: clamp(1.1rem, 3.2vh, 2rem);
+  gap: 2px;
+}
+
+.used-correct .card-status-overlay {
+  background: rgba(21, 128, 61, 0.88);
+}
+
+.card-status-sub {
+  font-family: var(--font-body);
+  font-size: clamp(0.65rem, 1.6vh, 0.9rem);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   TELA DE QUESTÕES (Foco total, sem distrações)
+   ========================================================================== */
+.question-screen {
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(8px, 1.5vh, 16px);
+}
+
+.question-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  padding: clamp(6px, 1.1vh, 12px) clamp(10px, 1.8vw, 20px);
+  border-radius: var(--radius-md);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.q-meta, .q-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timer-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: clamp(110px, 18vw, 210px);
+  gap: 4px;
+}
+
+.timer-display {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(0.95rem, 2.5vh, 1.45rem);
+  color: var(--branco);
+}
+
+.timer-bar-bg {
+  width: 100%;
+  height: clamp(8px, 1.4vh, 14px);
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.timer-bar-fill {
+  height: 100%;
+  width: 100%;
+  transition: width 0.3s linear, background-color 0.3s ease;
+}
+
+.timer-green { background-color: var(--verde); }
+.timer-yellow { background-color: var(--amarelo); }
+.timer-red { background-color: var(--vermelho); }
+
+.question-workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  gap: clamp(10px, 2vw, 24px);
+  min-height: 0;
+}
+
+.question-card {
+  flex: 1.25;
+  background: var(--creme);
+  color: var(--azul-marinho);
+  border: 4px solid var(--amarelo);
+  border-radius: var(--radius-lg);
+  padding: clamp(12px, 2.5vh, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(8px, 1.8vh, 18px);
+}
+
+.question-prompt-tag {
+  font-family: var(--font-title);
+  font-size: clamp(0.95rem, 2.5vh, 1.5rem);
+  color: var(--vermelho);
+}
+
+.question-statement {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(2rem, 7vh, 4.4rem);
+  line-height: 1.15;
+  color: var(--azul-marinho);
+}
+
+.question-statement.problem-text {
+  font-size: clamp(1.1rem, 3.2vh, 2.15rem);
+  line-height: 1.32;
+  max-width: 28ch;
+}
+
+.answer-panel {
+  flex: 0.85;
+  background: rgba(15, 23, 42, 0.88);
+  border: 3px solid var(--azul-claro);
+  border-radius: var(--radius-lg);
+  padding: clamp(8px, 1.5vh, 18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(6px, 1.2vh, 12px);
+}
+
+.answer-input-row {
+  display: flex;
+  gap: 8px;
+  height: clamp(42px, 8vh, 68px);
+}
+
+.answer-input {
+  flex: 1;
+  width: 100%;
+  background: var(--branco);
+  color: var(--azul-marinho);
+  border: 3px solid var(--amarelo);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(1.3rem, 4vh, 2.4rem);
+  text-align: center;
+}
+
+.answer-input:focus {
+  outline: 3px solid var(--azul-claro);
+}
+
+.virtual-keypad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(4px, 0.9vh, 8px);
+  flex: 1;
+}
+
+.keypad-compact {
+  grid-template-columns: repeat(6, 1fr);
+  width: 100%;
+  max-height: clamp(56px, 12vh, 86px);
+}
+
+.btn-keypad {
+  background: var(--creme);
+  color: var(--azul-marinho);
+  border: 2px solid var(--amarelo);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(1rem, 2.8vh, 1.65rem);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+.btn-keypad:hover {
+  background: var(--amarelo);
+}
+
+.btn-keypad:active {
+  transform: scale(0.94);
+}
+
+.btn-clear {
+  background: var(--vermelho);
+  color: var(--branco);
+  border-color: var(--branco);
+  padding: 0 14px;
+}
+
+.btn-submit {
+  width: 100%;
+}
+
+/* ==========================================================================
+   FEEDBACK, PISTA LIBERADA, DESAFIO FINAL E VITÓRIA
+   ========================================================================== */
+.feedback-icon-badge {
+  width: clamp(42px, 7.5vh, 68px);
+  height: clamp(42px, 7.5vh, 68px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.4rem, 4vh, 2.4rem);
+  color: var(--branco);
+}
+
+.feedback-icon-badge.ok { background: var(--verde); }
+.feedback-icon-badge.err { background: var(--vermelho); }
+
+.correct-answer-box {
+  background: #fee2e2;
+  border: 2px solid var(--vermelho);
+  color: var(--vermelho-escuro);
+  padding: clamp(6px, 1.2vh, 12px) 16px;
+  border-radius: var(--radius-md);
+  font-size: clamp(0.95rem, 2.5vh, 1.4rem);
+  font-weight: 800;
+}
+
+.feedback-stars {
+  color: var(--amarelo-escuro);
+  font-size: clamp(1.2rem, 3.4vh, 2.1rem);
+  letter-spacing: 4px;
+}
+
+/* Animação de desbloqueio de pista */
+.unlock-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.35) 0%, rgba(15, 23, 42, 0.65) 100%);
+  gap: 8px;
+}
+
+.padlock-anim {
+  font-size: clamp(2.2rem, 7vh, 4.5rem);
+  animation: unlockShake 0.9s ease forwards;
+}
+
+@keyframes unlockShake {
+  0% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(1.15) rotate(-12deg); }
+  60% { transform: scale(1.15) rotate(12deg); }
+  100% { transform: scale(1.1) rotate(0deg); }
+}
+
+.revealed-digit-card {
+  background: var(--creme);
+  color: var(--azul-marinho);
+  border: 5px solid var(--amarelo);
+  border-radius: 18px;
+  padding: clamp(8px, 2vh, 18px) clamp(20px, 4vw, 38px);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 8vh, 5rem);
+  box-shadow: 0 0 30px var(--amarelo);
+  animation: popDigit 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popDigit {
+  0% { transform: scale(0.2); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Desafio Final */
+.final-clues-reminder {
+  display: flex;
+  gap: clamp(8px, 1.5vw, 16px);
+  justify-content: center;
+}
+
+.clue-reminder-item {
+  background: var(--azul-marinho);
+  color: var(--branco);
+  padding: clamp(4px, 0.9vh, 8px) clamp(10px, 1.6vw, 18px);
+  border-radius: 10px;
+  border: 2px solid var(--amarelo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.clue-reminder-item small {
+  font-size: clamp(0.62rem, 1.5vh, 0.85rem);
+  color: var(--amarelo);
+}
+
+.clue-reminder-item strong {
+  font-size: clamp(1.1rem, 3vh, 1.8rem);
+}
+
+.final-password-input {
+  width: clamp(140px, 22vw, 220px);
+  height: clamp(44px, 8vh, 66px);
+  background: var(--branco);
+  color: var(--azul-marinho);
+  border: 4px solid var(--azul-marinho);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 4.4vh, 2.6rem);
+  text-align: center;
+  letter-spacing: 0.25em;
+}
+
+/* Resumo da Vitória */
+.summary-list {
+  list-style: none;
+  background: rgba(23, 37, 84, 0.08);
+  border: 2px solid rgba(23, 37, 84, 0.2);
+  border-radius: var(--radius-md);
+  padding: clamp(6px, 1.2vh, 14px) clamp(10px, 1.8vw, 20px);
+  width: 100%;
+  text-align: left;
+  font-size: clamp(0.78rem, 2vh, 1.1rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+}
+
+.victory-status-pill {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--verde);
+  color: var(--branco);
+  font-size: clamp(0.68rem, 1.7vh, 0.95rem);
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 2px solid var(--branco);
+}
+
+/* Confetes digitais */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  animation: confettiFall 3.2s linear forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(105vh) rotate(720deg);
+  }
+}
+
+/* ==========================================================================
+   AJUSTES PARA TELAS HORIZONTAIS PEQUENAS (~15,5cm x 7cm / altura <= 360px)
+   ========================================================================== */
+@media (max-height: 380px) {
+  .ctrl-label {
+    display: none;
+  }
+
+  .col-content {
+    padding: 8px 12px;
+    gap: 5px;
+  }
+
+  .btn {
+    min-height: 34px;
+    padding: 5px 14px;
+  }
+
+  .diff-desc {
+    display: none;
+  }
+
+  .summary-list {
+    font-size: 0.72rem;
+    padding: 5px 8px;
+  }
+}
+
+/* ==========================================================================
+   ACESSIBILIDADE: REDUÇÃO DE MOVIMENTO
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

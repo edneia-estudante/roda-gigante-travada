@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="Escape Room Pedagógico: A Roda Gigante Travada - Jogo educativo de multiplicação para os anos iniciais do Ensino Fundamental.">
+  <title>A Roda Gigante Travada — Escape Room Pedagógico</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/imagens/icone-192.png">
+  <link rel="apple-touch-icon" href="assets/imagens/icone-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Barra Global de Controles (Som, Tela Cheia, Instalação) -->
+    <header class="global-controls" aria-label="Controles do jogo">
+      <div class="controls-left" id="hud-global-info" aria-live="polite"></div>
+      <div class="controls-right">
+        <button type="button" id="btn-install" class="ctrl-btn hidden" aria-label="Instalar jogo" title="Instalar aplicativo">
+          <span aria-hidden="true">📲</span> <span class="ctrl-label">Instalar</span>
+        </button>
+        <button type="button" id="btn-sound" class="ctrl-btn" aria-label="Desativar som" aria-pressed="true" title="Ligar/Desligar som">
+          <span id="icon-sound" aria-hidden="true">🔊</span> <span class="ctrl-label" id="label-sound">Som</span>
+        </button>
+        <button type="button" id="btn-fullscreen" class="ctrl-btn" aria-label="Ativar tela cheia" aria-pressed="false" title="Tela cheia">
+          <span id="icon-fullscreen" aria-hidden="true">⛶</span> <span class="ctrl-label">Tela Cheia</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Área Principal das Telas -->
+    <main id="screen-container" class="screen-container" role="main">
+
+      <!-- TELA 1: INICIAL -->
+      <section id="screen-start" class="screen two-col-screen active" aria-labelledby="start-title">
+        <div class="col-illustration">
+          <div class="illustration-frame" data-asset="assets/imagens/capa-roda-gigante.webp" data-scene="capa">
+            <img src="assets/imagens/capa-roda-gigante.webp" alt="Caio e Júlia observando a grande roda gigante iluminada do Parque Estrela do Mar ao entardecer, com um painel exibindo um cadeado fechado.">
+          </div>
+        </div>
+        <div class="col-content card-creme">
+          <span class="badge-tag">ESCAPE ROOM PEDAGÓGICO</span>
+          <h1 id="start-title" class="game-title">A RODA GIGANTE TRAVADA</h1>
+          <p class="subtitle-topic">★ Multiplicação ★</p>
+          <p class="author-credit">Criado por Edneia Angélica Gomes</p>
+          <div class="action-group">
+            <button type="button" id="btn-start-game" class="btn btn-primary btn-lg">
+              ▶ INICIAR
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 2: NARRATIVA (1 a 5) -->
+      <section id="screen-narrative" class="screen two-col-screen" aria-labelledby="narrative-heading">
+        <div class="col-illustration">
+          <div id="narrative-art" class="illustration-frame">
+            <img id="narrative-img" src="" alt="">
+          </div>
+        </div>
+        <div class="col-content card-creme">
+          <div class="narrative-step-indicator" id="narrative-dots" aria-hidden="true"></div>
+          <h2 id="narrative-heading" class="section-title">Capítulo 1</h2>
+          <p id="narrative-text" class="story-text"></p>
+          <div class="action-group">
+            <button type="button" id="btn-narrative-next" class="btn btn-primary">
+              CONTINUAR ➔
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 3: ESCOLHA DO GRAU DE DIFICULDADE -->
+      <section id="screen-difficulty" class="screen two-col-screen" aria-labelledby="difficulty-title">
+        <div class="col-illustration">
+          <div class="illustration-frame" data-asset="assets/imagens/escolha-nivel.webp" data-scene="nivel">
+            <img src="assets/imagens/escolha-nivel.webp" alt="Três cabines da roda gigante na plataforma de embarque: verde com uma estrela, azul com duas estrelas e vermelha com três estrelas.">
+          </div>
+        </div>
+        <div class="col-content card-creme">
+          <h2 id="difficulty-title" class="section-title">QUAL DESAFIO VOCÊ QUER ENFRENTAR?</h2>
+          <div class="difficulty-buttons">
+            <button type="button" class="btn-diff diff-facil" data-level="facil">
+              <span class="diff-stars" aria-hidden="true">★</span>
+              <span class="diff-name">FÁCIL</span>
+              <span class="diff-desc">Tabuadas do 0, 1, 2, 3 e 5</span>
+            </button>
+            <button type="button" class="btn-diff diff-medio" data-level="medio">
+              <span class="diff-stars" aria-hidden="true">★★</span>
+              <span class="diff-name">MÉDIO</span>
+              <span class="diff-desc">Tabuadas do 2, 3, 4 e 5</span>
+            </button>
+            <button type="button" class="btn-diff diff-dificil" data-level="dificil">
+              <span class="diff-stars" aria-hidden="true">★★★</span>
+              <span class="diff-name">DIFÍCIL</span>
+              <span class="diff-desc">Situações-problema no parque</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 4: CARTAS DO BLOCO -->
+      <section id="screen-cards" class="screen cards-screen" aria-labelledby="cards-instruction">
+        <div class="cards-hud">
+          <div class="hud-pill level-pill" id="cards-level-badge">NÍVEL: FÁCIL</div>
+          <div class="hud-pill block-pill" id="cards-block-badge">BLOCO 1 DE 3</div>
+          <div class="hud-progress-box">
+            <div class="stars-row" id="cards-stars-row" aria-hidden="true">☆ ☆ ☆ ☆ ☆</div>
+            <span class="acertos-text" id="cards-acertos-text">ACERTOS: 0 DE 5</span>
+          </div>
+          <div class="clues-panel" aria-label="Painel de pistas conquistadas">
+            <span class="clues-label">SENHA:</span>
+            <div class="clue-slot" id="cards-clue-0">[ ? ]</div>
+            <div class="clue-slot" id="cards-clue-1">[ ? ]</div>
+            <div class="clue-slot" id="cards-clue-2">[ ? ]</div>
+          </div>
+        </div>
+
+        <h2 id="cards-instruction" class="cards-prompt">ESCOLHA UMA CARTA!</h2>
+
+        <div id="cards-grid" class="cards-grid" role="group" aria-label="Cartas de desafio">
+          <!-- 8 cartas injetadas dinamicamente -->
+        </div>
+      </section>
+
+      <!-- TELA 5: QUESTÃO -->
+      <section id="screen-question" class="screen question-screen" aria-labelledby="question-label">
+        <div class="question-topbar">
+          <div class="q-meta">
+            <span class="hud-pill" id="q-level-badge">FÁCIL</span>
+            <span class="hud-pill" id="q-block-badge">BLOCO 1 DE 3</span>
+            <span class="hud-pill" id="q-number-badge">QUESTÃO 1</span>
+          </div>
+          <div class="q-progress">
+            <span class="stars-row small" id="q-stars-row" aria-hidden="true">☆ ☆ ☆ ☆ ☆</span>
+            <span id="q-acertos-text">0 DE 5</span>
+          </div>
+          <div class="timer-wrapper" role="timer" aria-live="off">
+            <div class="timer-display" id="timer-display">⏱ 02:00</div>
+            <div class="timer-bar-bg">
+              <div class="timer-bar-fill timer-green" id="timer-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-workspace">
+          <div class="question-card">
+            <p id="question-label" class="question-prompt-tag">QUANTO É?</p>
+            <div id="question-statement" class="question-statement">3 × 5 = ?</div>
+          </div>
+
+          <div class="answer-panel">
+            <label for="answer-input" class="sr-only">Digite sua resposta numérica</label>
+            <div class="answer-input-row">
+              <input
+                type="text"
+                id="answer-input"
+                class="answer-input"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                autocomplete="off"
+                maxlength="4"
+                placeholder="?"
+                aria-label="Sua resposta"
+              >
+              <button type="button" id="btn-clear-answer" class="btn-keypad btn-clear" aria-label="Apagar número">⌫</button>
+            </div>
+
+            <!-- Teclado numérico virtual para toque/datashow -->
+            <div class="virtual-keypad" role="group" aria-label="Teclado numérico">
+              <button type="button" class="btn-keypad" data-num="1">1</button>
+              <button type="button" class="btn-keypad" data-num="2">2</button>
+              <button type="button" class="btn-keypad" data-num="3">3</button>
+              <button type="button" class="btn-keypad" data-num="4">4</button>
+              <button type="button" class="btn-keypad" data-num="5">5</button>
+              <button type="button" class="btn-keypad" data-num="6">6</button>
+              <button type="button" class="btn-keypad" data-num="7">7</button>
+              <button type="button" class="btn-keypad" data-num="8">8</button>
+              <button type="button" class="btn-keypad" data-num="9">9</button>
+              <button type="button" class="btn-keypad" data-num="0">0</button>
+            </div>
+
+            <button type="button" id="btn-submit-answer" class="btn btn-success btn-submit">
+              ✔ RESPONDER
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 6: FEEDBACK (ACERTO / ERRO / TEMPO ESGOTADO) -->
+      <section id="screen-feedback" class="screen two-col-screen" aria-labelledby="feedback-title">
+        <div class="col-illustration">
+          <div id="feedback-art" class="illustration-frame">
+            <img id="feedback-img" src="" alt="">
+          </div>
+        </div>
+        <div class="col-content card-creme">
+          <div id="feedback-badge" class="feedback-icon-badge" aria-hidden="true">✔</div>
+          <h2 id="feedback-title" class="section-title">PARABÉNS!</h2>
+          <p id="feedback-message" class="story-text"></p>
+          <div id="feedback-correct-box" class="correct-answer-box hidden"></div>
+          <div class="feedback-stars" id="feedback-stars-row" aria-hidden="true">★ ☆ ☆ ☆ ☆</div>
+          <p class="acertos-text" id="feedback-acertos-text">ACERTOS: 1 DE 5</p>
+          <div class="action-group">
+            <button type="button" id="btn-feedback-continue" class="btn btn-primary">
+              CONTINUAR ➔
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 7: LIBERAÇÃO DE PISTA -->
+      <section id="screen-clue-unlocked" class="screen two-col-screen" aria-labelledby="clue-title">
+        <div class="col-illustration">
+          <div class="illustration-frame clue-unlock-stage" data-asset="assets/imagens/pista-liberada.webp" data-scene="pista-liberada">
+            <img src="assets/imagens/pista-liberada.webp" alt="Cofre eletrônico aberto emitindo luz dourada com estrelas ao redor.">
+            <div class="unlock-overlay">
+              <div id="padlock-anim" class="padlock-anim" aria-hidden="true">🔒</div>
+              <div id="revealed-digit-card" class="revealed-digit-card" aria-live="polite">?</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-content card-creme">
+          <span class="badge-tag badge-gold">★ CONQUISTA ★</span>
+          <h2 id="clue-title" class="section-title">PISTA DESBLOQUEADA!</h2>
+          <p id="clue-subtitle" class="story-text">Você descobriu o primeiro dígito da senha!</p>
+          <div class="clues-panel clues-panel-large" aria-label="Pistas descobertas até agora">
+            <div class="clue-slot" id="unlock-clue-0">[ ? ]</div>
+            <div class="clue-slot" id="unlock-clue-1">[ ? ]</div>
+            <div class="clue-slot" id="unlock-clue-2">[ ? ]</div>
+          </div>
+          <div class="action-group">
+            <button type="button" id="btn-clue-next" class="btn btn-primary">
+              PRÓXIMO DESAFIO ➔
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 8: DERROTA DO BLOCO -->
+      <section id="screen-block-fail" class="screen two-col-screen" aria-labelledby="block-fail-title">
+        <div class="col-illustration">
+          <div class="illustration-frame" data-asset="assets/imagens/pista-bloqueada.webp" data-scene="pista-bloqueada">
+            <img src="assets/imagens/pista-bloqueada.webp" alt="Cofre eletrônico fechado com cadeado amarelo, cartas espalhadas e engrenagens.">
+          </div>
+        </div>
+        <div class="col-content card-creme">
+          <span class="badge-tag badge-red">⚠ BLOCO INCOMPLETO</span>
+          <h2 id="block-fail-title" class="section-title">PRECISAMOS DE MAIS UMA TENTATIVA!</h2>
+          <p class="story-text">
+            Para descobrir a próxima pista, precisamos acertar cinco desafios. Vamos embaralhar as cartas e tentar novamente?
+          </p>
+          <div class="action-group">
+            <button type="button" id="btn-retry-block" class="btn btn-primary">
+              ↻ TENTAR NOVAMENTE
+            </button>
+            <button type="button" id="btn-fail-home" class="btn btn-secondary">
+              VOLTAR AO INÍCIO
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 9: DESAFIO FINAL -->
+      <section id="screen-final-challenge" class="screen two-col-screen" aria-labelledby="final-title">
+        <div class="col-illustration">
+          <div class="illustration-frame" data-asset="assets/imagens/desafio-final.webp" data-scene="desafio-final">
+            <img src="assets/imagens/desafio-final.webp" alt="Cabine de controle da roda gigante com painel eletrônico e janela mostrando a roda gigante parada.">
+          </div>
+        </div>
+        <div class="col-content card-creme">
+          <h2 id="final-title" class="section-title">DESAFIO FINAL</h2>
+          <p class="story-text-compact">
+            Vocês descobriram todas as pistas! Agora, digitem a senha de três dígitos para destravar o mecanismo da roda gigante.
+          </p>
+
+          <div class="final-clues-reminder">
+            <div class="clue-reminder-item">
+              <small>1º Dígito</small>
+              <strong id="final-hint-0">?</strong>
+            </div>
+            <div class="clue-reminder-item">
+              <small>2º Dígito</small>
+              <strong id="final-hint-1">?</strong>
+            </div>
+            <div class="clue-reminder-item">
+              <small>3º Dígito</small>
+              <strong id="final-hint-2">?</strong>
+            </div>
+          </div>
+
+          <div class="final-code-box">
+            <label for="final-password-input" class="sr-only">Digite a senha de 3 dígitos</label>
+            <input
+              type="text"
+              id="final-password-input"
+              class="final-password-input"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="3"
+              autocomplete="off"
+              placeholder="---"
+              aria-label="Senha de três dígitos"
+            >
+          </div>
+
+          <div class="virtual-keypad keypad-compact" role="group" aria-label="Teclado numérico da senha">
+            <button type="button" class="btn-keypad" data-final-num="1">1</button>
+            <button type="button" class="btn-keypad" data-final-num="2">2</button>
+            <button type="button" class="btn-keypad" data-final-num="3">3</button>
+            <button type="button" class="btn-keypad" data-final-num="4">4</button>
+            <button type="button" class="btn-keypad" data-final-num="5">5</button>
+            <button type="button" class="btn-keypad" data-final-num="6">6</button>
+            <button type="button" class="btn-keypad" data-final-num="7">7</button>
+            <button type="button" class="btn-keypad" data-final-num="8">8</button>
+            <button type="button" class="btn-keypad" data-final-num="9">9</button>
+            <button type="button" class="btn-keypad" data-final-num="0">0</button>
+            <button type="button" class="btn-keypad btn-clear" id="btn-clear-final" aria-label="Apagar">⌫</button>
+          </div>
+
+          <div class="action-group">
+            <button type="button" id="btn-unlock-wheel" class="btn btn-success">
+              🔓 DESTRAVAR A RODA GIGANTE
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 10: VITÓRIA FINAL -->
+      <section id="screen-victory" class="screen two-col-screen" aria-labelledby="victory-title">
+        <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+        <div class="col-illustration">
+          <div class="illustration-frame victory-stage" data-asset="assets/imagens/vitoria-final.webp" data-scene="vitoria">
+            <img src="assets/imagens/vitoria-final.webp" alt="Roda gigante iluminada girando novamente enquanto Caio e Júlia comemoram em segurança com o funcionário.">
+            <div class="victory-status-pill">🔓 MECANISMO DESTRAVADO • LUZ VERDE ATIVA</div>
+          </div>
+        </div>
+        <div class="col-content card-creme">
+          <span class="badge-tag badge-green">★ SUCESSO TOTAL ★</span>
+          <h2 id="victory-title" class="section-title">MISSÃO CUMPRIDA!</h2>
+          <p class="story-text-compact">
+            Vocês conseguiram descobrir a senha e destravar a roda gigante! Caio e Júlia estão a salvo, graças aos conhecimentos matemáticos de vocês! <strong>PARABÉNS, EQUIPE!</strong>
+          </p>
+
+          <ul class="summary-list" id="victory-summary">
+            <!-- Resumo preenchido via JS -->
+          </ul>
+
+          <div class="action-group">
+            <button type="button" id="btn-victory-again" class="btn btn-primary">
+              ↻ JOGAR NOVAMENTE
+            </button>
+            <button type="button" id="btn-victory-home" class="btn btn-secondary">
+              VOLTAR AO INÍCIO
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 11: DERROTA FINAL -->
+      <section id="screen-defeat" class="screen two-col-screen" aria-labelledby="defeat-title">
+        <div class="col-illustration">
+          <div class="illustration-frame" data-asset="assets/imagens/derrota-final.webp" data-scene="derrota">
+            <img src="assets/imagens/derrota-final.webp" alt="Roda gigante parada ao entardecer com luz vermelha no painel, enquanto Caio e Júlia aguardam seguros na cabine.">
+          </div>
+        </div>
+        <div class="col-content card-creme">
+          <span class="badge-tag badge-red">🔒 SENHA INCORRETA</span>
+          <h2 id="defeat-title" class="section-title">A RODA GIGANTE CONTINUA TRAVADA!</h2>
+          <p class="story-text">
+            O sistema não reconheceu a senha digitada. Caio e Júlia estão seguros, mas ainda precisam da ajuda de vocês. Vamos tentar novamente?
+          </p>
+          <div class="action-group">
+            <button type="button" id="btn-defeat-again" class="btn btn-primary">
+              ↻ JOGAR NOVAMENTE
+            </button>
+            <button type="button" id="btn-defeat-home" class="btn btn-secondary">
+              VOLTAR AO INÍCIO
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="questoes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

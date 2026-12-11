@@ -1,0 +1,33 @@
+{
+  "name": "A Roda Gigante Travada — Escape Room Pedagógico",
+  "short_name": "Roda Gigante",
+  "description": "Jogo educativo de multiplicação no formato escape room pedagógico para estudantes dos anos iniciais do Ensino Fundamental.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#172554",
+  "theme_color": "#172554",
+  "lang": "pt-BR",
+  "categories": ["education", "games"],
+  "icons": [
+    {
+      "src": "assets/imagens/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/imagens/icone-roda-gigante.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/imagens/icone-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
